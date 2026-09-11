@@ -211,6 +211,7 @@ html, body, #root {
 
 .tower-dim {
   background: color-mix(in srgb, var(--tower-ink) 40%, transparent);
+  pointer-events: none;
 }
 
 .tower-map-link {
