@@ -207,6 +207,7 @@ html, body, #root {
 
 .tower-room {
   object-fit: cover;
+  pointer-events: none;
 }
 
 .tower-dim {
@@ -215,9 +216,9 @@ html, body, #root {
 }
 
 .tower-map-link {
-  position: absolute;
-  top: 3.25%;
-  left: 2.5%;
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
   z-index: 8;
   color: var(--tower-parchment);
   font-size: clamp(13px, 1.25vw, 20px);
@@ -369,9 +370,9 @@ html, body, #root {
 }
 
 .tower-close {
-  position: absolute;
-  top: 3.5%;
-  right: 20%;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
   z-index: 7;
   color: var(--tower-ink);
   opacity: 0;
@@ -381,6 +382,7 @@ html, body, #root {
 }
 
 .tower-close.is-open {
+  color: var(--tower-parchment);
   opacity: 1;
   pointer-events: auto;
   transform: scale(1);
