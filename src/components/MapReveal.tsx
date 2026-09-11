@@ -3,22 +3,22 @@ import { useEffect, useState } from "react";
 const MARKERS = [
   {
     glow: { left: "27.81%", top: "14.42%", width: "12.19%", height: "8.77%" },
-    label: { left: "34.06%", top: "15.02%" },
+    label: { left: "34.06%", top: "17%" },
     lines: ["The Hall ", "of Alchemy"],
   },
   {
     glow: { left: "70%", top: "71.03%", width: "12.19%", height: "11.78%" },
-    label: { left: "76.09%", top: "72.24%" },
+    label: { left: "76.09%", top: "75%" },
     lines: ["The Great ", "Library", "of Project"],
   },
   {
     glow: { left: "8.52%", top: "39.66%", width: "9.06%", height: "8.77%" },
-    label: { left: "13.05%", top: "39.42%" },
+    label: { left: "13.05%", top: "41%" },
     lines: ["The", "Scrivener's ", "Tower"],
   },
   {
     glow: { left: "74.45%", top: "30.17%", width: "12.19%", height: "8.77%" },
-    label: { left: "80.51%", top: "31.73%" },
+    label: { left: "80.51%", top: "33%" },
     lines: ["The Owler", "Post Office"],
   },
 ] as const;
