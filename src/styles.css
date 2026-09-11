@@ -4,6 +4,27 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* IM Fell English — no true bold master; the 700 face reuses the Regular
+ * file so font-weight: 700 gets a browser-synthesized bold, matching Figma. */
+@font-face {
+  font-family: "IM Fell English";
+  src: url("/fonts/FeENrm2.ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "IM Fell English";
+  src: url("/fonts/FeENrm2.ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "IM Fell English";
+  src: url("/fonts/FeENit2.ttf");
+  font-weight: 400;
+  font-style: italic;
+}
+
 /*
  * Design system definition.
  *
