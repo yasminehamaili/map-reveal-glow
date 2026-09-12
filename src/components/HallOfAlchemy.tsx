@@ -17,19 +17,36 @@ const skills = [
   { title: "Tools & Version Control", items: ["Git", "GitHub", "VSCode", "Google Colab"] },
 ];
 
-const COLS = [8.44, 37.11, 65.78];
-const ROWS = [4.09, 51.2];
+// Desktop: 3 columns × 2 rows (percentages of the 1280×832 canvas).
+const DESKTOP = {
+  cols: [8.44, 37.11, 65.78],
+  rows: [4.09, 51.2],
+  perRow: 3,
+  cardW: 22.5,
+  cardH: 45.07,
+  focus: { left: 27.19, top: 5.65, scale: 2.024 }, // exactly 2.024× the base card
+};
 
-// Focused slot (percentages of the 1280×832 canvas) — exactly 2.024× the base card.
-const FOCUS = { left: 27.19, top: 5.65 };
-const CARD_W = 22.5;
-const CARD_H = 45.07;
-const FOCUS_SCALE = 2.024;
+// Narrow/portrait: 2 columns × 3 rows of smaller cards, focused card centered.
+const COMPACT = {
+  cols: [4, 52],
+  rows: [3, 35, 67],
+  perRow: 2,
+  cardW: 44,
+  cardH: 30,
+  focus: { left: 6, top: 15, scale: 2 },
+};
 
-function focusTransform(i: number) {
-  const dx = ((FOCUS.left - COLS[i % 3]) / CARD_W) * 100;
-  const dy = ((FOCUS.top - ROWS[Math.floor(i / 3)]) / CARD_H) * 100;
-  return `translate(${dx}%, ${dy}%) scale(${FOCUS_SCALE})`;
+function useCompactLayout() {
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia("(max-aspect-ratio: 20/13)");
+    const onChange = () => setCompact(mql.matches);
+    onChange();
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+  return compact;
 }
 
 export function HallOfAlchemy() {
