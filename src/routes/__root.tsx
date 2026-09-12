@@ -10,6 +10,7 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import OrientationGate from "../components/OrientationGate";
 
 function NotFoundComponent() {
   return (
