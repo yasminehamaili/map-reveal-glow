@@ -51,6 +51,20 @@ function useCompactLayout() {
 
 export function HallOfAlchemy() {
   const [focused, setFocused] = useState<number | null>(null);
+  const compact = useCompactLayout();
+  const layout = compact ? COMPACT : DESKTOP;
+
+  const slot = (i: number) => ({
+    left: layout.cols[i % layout.perRow],
+    top: layout.rows[Math.floor(i / layout.perRow)],
+  });
+
+  const focusTransform = (i: number) => {
+    const s = slot(i);
+    const dx = ((layout.focus.left - s.left) / layout.cardW) * 100;
+    const dy = ((layout.focus.top - s.top) / layout.cardH) * 100;
+    return `translate(${dx}%, ${dy}%) scale(${layout.focus.scale})`;
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -87,8 +101,10 @@ export function HallOfAlchemy() {
               type="button"
               className={`hall-card ${isFocused ? "is-focused" : ""} ${isHidden ? "is-hidden" : ""}`}
               style={{
-                left: `${COLS[i % 3]}%`,
-                top: `${ROWS[Math.floor(i / 3)]}%`,
+                left: `${slot(i).left}%`,
+                top: `${slot(i).top}%`,
+                width: `${layout.cardW}%`,
+                height: `${layout.cardH}%`,
                 transform: isFocused ? focusTransform(i) : undefined,
               }}
               onClick={() => setFocused(isFocused ? null : i)}
