@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 const MARKERS = [
@@ -15,6 +16,7 @@ const MARKERS = [
     glow: { left: "8.52%", top: "39.66%", width: "9.06%", height: "8.77%" },
     label: { left: "13.05%", top: "41%" },
     lines: ["The", "Scrivener's ", "Tower"],
+    to: "/scriveners-tower" as const,
   },
   {
     glow: { left: "74.45%", top: "30.17%", width: "12.19%", height: "8.77%" },
@@ -123,8 +125,33 @@ export function MapReveal() {
                 transition: TRANSITION,
               }}
             />
-            <div
-              style={{
+            {"to" in m ? (
+              <Link
+                to={m.to}
+                aria-label="Enter The Scrivener's Tower"
+                style={{
+                  position: "absolute",
+                  ...m.label,
+                  transform: "translateX(-50%)",
+                  textAlign: "center",
+                  color: "#2f191d",
+                  fontWeight: 700,
+                  fontSize: "clamp(11px, 1.72vw, 22px)",
+                  lineHeight: 1,
+                  textShadow: lit ? "0 0 10px #eadcb8" : "none",
+                  transition: TRANSITION,
+                  cursor: "pointer",
+                  textDecoration: "none",
+                  zIndex: 2,
+                }}
+              >
+                {m.lines.map((line) => (
+                  <div key={line}>{line}</div>
+                ))}
+              </Link>
+            ) : (
+              <div
+                style={{
                 position: "absolute",
                 ...m.label,
                 transform: "translateX(-50%)",
@@ -137,10 +164,11 @@ export function MapReveal() {
                 transition: TRANSITION,
               }}
             >
-              {m.lines.map((line) => (
-                <div key={line}>{line}</div>
-              ))}
-            </div>
+                {m.lines.map((line) => (
+                  <div key={line}>{line}</div>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>

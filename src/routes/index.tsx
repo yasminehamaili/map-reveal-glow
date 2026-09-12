@@ -9,8 +9,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Map Reveal" },
       { property: "og:description", content: "A looping parchment map reveal." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://map-reveal-glow.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://map-reveal-glow.lovable.app/" }],
   }),
   component: Index,
 });
