@@ -55,8 +55,8 @@ export function HallOfAlchemy() {
   const layout = compact ? COMPACT : DESKTOP;
 
   const slot = (i: number) => ({
-    left: layout.cols[i % layout.perRow],
-    top: layout.rows[Math.floor(i / layout.perRow)],
+    left: layout.cols[i % layout.perRow] ?? 0,
+    top: layout.rows[Math.floor(i / layout.perRow)] ?? 0,
   });
 
   const focusTransform = (i: number) => {
