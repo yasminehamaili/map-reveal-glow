@@ -449,7 +449,6 @@ html, body, #root {
 .hall-stage {
   position: fixed;
   inset: 0;
-  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -459,7 +458,6 @@ html, body, #root {
 }
 
 .hall-canvas {
-  position: relative;
   width: max(100vw, calc(100vh * (1280 / 832)));
   height: max(100vh, calc(100vw * (832 / 1280)));
   flex: none;
@@ -484,7 +482,6 @@ html, body, #root {
   padding: 0;
   appearance: none;
   border: 0;
-  background: color-mix(in srgb, var(--tower-ink) 40%, transparent);
   opacity: 1;
   pointer-events: none;
   cursor: default;
@@ -553,15 +550,15 @@ html, body, #root {
   object-fit: fill;
   filter: drop-shadow(0 0.8vw 1.2vw color-mix(in srgb, var(--tower-ink) 65%, transparent));
   pointer-events: none;
+  
 }
 
 .hall-panel {
   position: absolute;
-  inset: 12%;
+  inset: 25%;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background: #f2ede1;
+  background: #f2ede100;
   border-radius: 4px;
   box-shadow: inset 0 0 12px rgba(40, 28, 26, 0.35);
   overflow: hidden;
@@ -570,33 +567,37 @@ html, body, #root {
 
 .hall-panel-copy {
   color: #281c1a;
-  text-align: center;
-  padding: 4%;
+  text-align: left;
+  padding: 20% 0% 0% 0%;
+  width: 70%; /* Keeps vertical spacing, but maximizes horizontal room */
 }
 
 .hall-panel-copy h1 {
   margin: 0 0 8%;
-  font-size: clamp(10px, 1.5vw, 24px);
+  font-size: 17px;
   font-style: italic;
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 0.8;
+
 }
 
 .hall-panel-copy ul {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: clamp(9px, 1.25vw, 20px);
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .hall-card.is-focused .hall-panel-copy h1 {
-  font-size: clamp(18px, 3vw, 48px);
+  /* This scales up naturally with the card zoom to look like ~48px */
+  font-size: 18px; 
 }
 
 .hall-card.is-focused .hall-panel-copy ul {
-  font-size: clamp(15px, 2.5vw, 40px);
+  /* This scales up naturally with the card zoom to look like ~40px */
+  font-size: 17px; 
 }
 
 .hall-panel-copy h1,
