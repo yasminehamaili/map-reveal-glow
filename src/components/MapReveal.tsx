@@ -6,6 +6,7 @@ const MARKERS = [
     glow: { left: "27.81%", top: "14.42%", width: "12.19%", height: "8.77%" },
     label: { left: "34.06%", top: "17%" },
     lines: ["The Hall ", "of Alchemy"],
+    to: "/hall-of-alchemy" as const,
   },
   {
     glow: { left: "70%", top: "71.03%", width: "12.19%", height: "11.78%" },
@@ -128,7 +129,7 @@ export function MapReveal() {
             {"to" in m ? (
               <Link
                 to={m.to}
-                aria-label="Enter The Scrivener's Tower"
+                aria-label={`Enter ${m.lines.join("").trim()}`}
                 style={{
                   position: "absolute",
                   ...m.label,
