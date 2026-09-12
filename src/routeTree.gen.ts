@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HallOfAlchemyRouteImport } from './routes/hall-of-alchemy'
 import { Route as ScrivenersTowerRouteImport } from './routes/scriveners-tower'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HallOfAlchemyRoute = HallOfAlchemyRouteImport.update({
+  id: '/hall-of-alchemy',
+  path: '/hall-of-alchemy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScrivenersTowerRoute = ScrivenersTowerRouteImport.update({
@@ -25,27 +31,31 @@ const ScrivenersTowerRoute = ScrivenersTowerRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/hall-of-alchemy': typeof HallOfAlchemyRoute
   '/scriveners-tower': typeof ScrivenersTowerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/hall-of-alchemy': typeof HallOfAlchemyRoute
   '/scriveners-tower': typeof ScrivenersTowerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/hall-of-alchemy': typeof HallOfAlchemyRoute
   '/scriveners-tower': typeof ScrivenersTowerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/scriveners-tower'
+  fullPaths: '/' | '/hall-of-alchemy' | '/scriveners-tower'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/scriveners-tower'
-  id: '__root__' | '/' | '/scriveners-tower'
+  to: '/' | '/hall-of-alchemy' | '/scriveners-tower'
+  id: '__root__' | '/' | '/hall-of-alchemy' | '/scriveners-tower'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HallOfAlchemyRoute: typeof HallOfAlchemyRoute
   ScrivenersTowerRoute: typeof ScrivenersTowerRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hall-of-alchemy': {
+      id: '/hall-of-alchemy'
+      path: '/hall-of-alchemy'
+      fullPath: '/hall-of-alchemy'
+      preLoaderRoute: typeof HallOfAlchemyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/scriveners-tower': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HallOfAlchemyRoute: HallOfAlchemyRoute,
   ScrivenersTowerRoute: ScrivenersTowerRoute,
 }
 export const routeTree = rootRouteImport

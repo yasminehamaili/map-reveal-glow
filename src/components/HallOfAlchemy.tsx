@@ -17,8 +17,20 @@ const skills = [
   { title: "Tools & Version Control", items: ["Git", "GitHub", "VSCode", "Google Colab"] },
 ];
 
-const COLS = ["8.44%", "37.11%", "65.78%"];
-const ROWS = ["4.09%", "51.20%"];
+const COLS = [8.44, 37.11, 65.78];
+const ROWS = [4.09, 51.2];
+
+// Focused slot (percentages of the 1280×832 canvas) — exactly 2.024× the base card.
+const FOCUS = { left: 27.19, top: 5.65 };
+const CARD_W = 22.5;
+const CARD_H = 45.07;
+const FOCUS_SCALE = 2.024;
+
+function focusTransform(i: number) {
+  const dx = ((FOCUS.left - COLS[i % 3]) / CARD_W) * 100;
+  const dy = ((FOCUS.top - ROWS[Math.floor(i / 3)]) / CARD_H) * 100;
+  return `translate(${dx}%, ${dy}%) scale(${FOCUS_SCALE})`;
+}
 
 export function HallOfAlchemy() {
   const [focused, setFocused] = useState<number | null>(null);
@@ -57,7 +69,11 @@ export function HallOfAlchemy() {
               key={skill.title}
               type="button"
               className={`hall-card ${isFocused ? "is-focused" : ""} ${isHidden ? "is-hidden" : ""}`}
-              style={{ left: COLS[i % 3], top: ROWS[Math.floor(i / 3)] }}
+              style={{
+                left: `${COLS[i % 3]}%`,
+                top: `${ROWS[Math.floor(i / 3)]}%`,
+                transform: isFocused ? focusTransform(i) : undefined,
+              }}
               onClick={() => setFocused(isFocused ? null : i)}
               aria-label={`${skill.title} skills`}
               aria-expanded={isFocused}
