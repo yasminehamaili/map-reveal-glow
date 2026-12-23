@@ -720,12 +720,12 @@ html, body, #root {
 
 /* Owl Post Office */
 .post-stage { position: fixed; inset: 0; overflow: hidden; background: url("/assets/post/arena.webp") center / cover; font-family: "IM Fell English", serif; }
-.post-orb { position: absolute; width: clamp(60px, 6vw, 120px); aspect-ratio: 1; translate: -50% -50%; padding: 0; border: 0; background: none; cursor: pointer; }
+.post-orb { position: absolute; width: clamp(48px, 5vw, 100px); aspect-ratio: 1; translate: -50% -50%; padding: 0; border: 0; background: none; cursor: pointer; }
 .post-orb img { position: absolute; pointer-events: auto; transition: translate 0.7s ease-out, opacity 0.4s; }
-.post-ball { inset: 0; width: 100%; filter: drop-shadow(0 18px 12px #0007); }
-.post-wing { width: 110%; bottom: 45%; transform-origin: 0 100%; animation: post-flap 0.18s ease-in-out infinite alternate; }
-.post-wing.is-right { left: 85%; }
-.post-wing.is-left { right: 85%; transform-origin: 100% 100%; scale: -1 1; animation-name: post-flap; }
+.post-ball { left: 11%; top: 11%; width: 78%; }
+.post-wing { z-index: 1; width: 140%; top: -46%; transform-origin: 4% 93%; }
+.post-wing.is-right { left: 72%; animation: post-flap-right 0.18s ease-in-out infinite alternate; }
+.post-wing.is-left { left: 19%; scale: -1 1; animation: post-flap-left 0.18s ease-in-out infinite alternate; }
 .post-half { left: 12%; width: 76%; opacity: 0; }
 .post-half.is-top { top: 8%; }
 .post-half.is-bottom { bottom: 8%; }
@@ -733,7 +733,8 @@ html, body, #root {
 .post-orb.is-open .post-half { opacity: 1; }
 .post-orb.is-open .is-top { translate: 0 -45%; }
 .post-orb.is-open .is-bottom { translate: 0 45%; }
-@keyframes post-flap { from { rotate: -12deg; } to { rotate: 14deg; } }
+@keyframes post-flap-right { from { rotate: -22deg; } to { rotate: 2deg; } }
+@keyframes post-flap-left { from { rotate: 22deg; } to { rotate: -2deg; } }
 .post-skip { position: absolute; right: 1.5rem; bottom: 1.5rem; padding: 0.5rem 1rem; background: #1d1a12cc; color: #f3ead7; border: 1px solid #cfa95e; border-radius: 8px; cursor: pointer; }
 .post-letter { position: fixed; inset: 0; margin: auto; width: min(94vw, 165vh); aspect-ratio: 1243 / 636; height: auto; max-width: none; max-height: 96vh; padding: 5% 9%; border: 0; background: url("/assets/post/paper.webp") center / 100% 100%; color: #33260f; font-family: "IM Fell English", serif; text-align: center; font-size: min(1.7vw, 3vh); }
 .post-letter[open] { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.7em; animation: post-unroll 0.6s ease-out; }
