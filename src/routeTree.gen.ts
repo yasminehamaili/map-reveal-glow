@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HallOfAlchemyRouteImport } from './routes/hall-of-alchemy'
+import { Route as OwlPostRouteImport } from './routes/owl-post'
 import { Route as ScrivenersTowerRouteImport } from './routes/scriveners-tower'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const HallOfAlchemyRoute = HallOfAlchemyRouteImport.update({
   path: '/hall-of-alchemy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OwlPostRoute = OwlPostRouteImport.update({
+  id: '/owl-post',
+  path: '/owl-post',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScrivenersTowerRoute = ScrivenersTowerRouteImport.update({
   id: '/scriveners-tower',
   path: '/scriveners-tower',
@@ -32,30 +38,34 @@ const ScrivenersTowerRoute = ScrivenersTowerRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/hall-of-alchemy': typeof HallOfAlchemyRoute
+  '/owl-post': typeof OwlPostRoute
   '/scriveners-tower': typeof ScrivenersTowerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/hall-of-alchemy': typeof HallOfAlchemyRoute
+  '/owl-post': typeof OwlPostRoute
   '/scriveners-tower': typeof ScrivenersTowerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/hall-of-alchemy': typeof HallOfAlchemyRoute
+  '/owl-post': typeof OwlPostRoute
   '/scriveners-tower': typeof ScrivenersTowerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/hall-of-alchemy' | '/scriveners-tower'
+  fullPaths: '/' | '/hall-of-alchemy' | '/owl-post' | '/scriveners-tower'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/hall-of-alchemy' | '/scriveners-tower'
-  id: '__root__' | '/' | '/hall-of-alchemy' | '/scriveners-tower'
+  to: '/' | '/hall-of-alchemy' | '/owl-post' | '/scriveners-tower'
+  id: '__root__' | '/' | '/hall-of-alchemy' | '/owl-post' | '/scriveners-tower'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HallOfAlchemyRoute: typeof HallOfAlchemyRoute
+  OwlPostRoute: typeof OwlPostRoute
   ScrivenersTowerRoute: typeof ScrivenersTowerRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HallOfAlchemyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/owl-post': {
+      id: '/owl-post'
+      path: '/owl-post'
+      fullPath: '/owl-post'
+      preLoaderRoute: typeof OwlPostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/scriveners-tower': {
       id: '/scriveners-tower'
       path: '/scriveners-tower'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HallOfAlchemyRoute: HallOfAlchemyRoute,
+  OwlPostRoute: OwlPostRoute,
   ScrivenersTowerRoute: ScrivenersTowerRoute,
 }
 export const routeTree = rootRouteImport

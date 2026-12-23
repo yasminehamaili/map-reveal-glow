@@ -717,3 +717,32 @@ html, body, #root {
   background: none; border: 0; cursor: pointer;
   font: inherit; font-size: calc(var(--w) * 0.028); color: inherit;
 }
+
+/* Owl Post Office */
+.post-stage { position: fixed; inset: 0; overflow: hidden; background: url("/assets/post/arena.webp") center / cover; font-family: "IM Fell English", serif; }
+.post-orb { position: absolute; width: clamp(60px, 6vw, 120px); aspect-ratio: 1; translate: -50% -50%; padding: 0; border: 0; background: none; cursor: pointer; }
+.post-orb img { position: absolute; pointer-events: auto; transition: translate 0.7s ease-out, opacity 0.4s; }
+.post-ball { inset: 0; width: 100%; filter: drop-shadow(0 18px 12px #0007); }
+.post-wing { width: 110%; bottom: 45%; transform-origin: 0 100%; animation: post-flap 0.18s ease-in-out infinite alternate; }
+.post-wing.is-right { left: 85%; }
+.post-wing.is-left { right: 85%; transform-origin: 100% 100%; scale: -1 1; animation-name: post-flap; }
+.post-half { left: 12%; width: 76%; opacity: 0; }
+.post-half.is-top { top: 8%; }
+.post-half.is-bottom { bottom: 8%; }
+.post-orb.is-open .post-ball, .post-orb.is-open .post-wing { opacity: 0; }
+.post-orb.is-open .post-half { opacity: 1; }
+.post-orb.is-open .is-top { translate: 0 -45%; }
+.post-orb.is-open .is-bottom { translate: 0 45%; }
+@keyframes post-flap { from { rotate: -12deg; } to { rotate: 14deg; } }
+.post-skip { position: absolute; right: 1.5rem; bottom: 1.5rem; padding: 0.5rem 1rem; background: #1d1a12cc; color: #f3ead7; border: 1px solid #cfa95e; border-radius: 8px; cursor: pointer; }
+.post-letter { position: fixed; inset: 0; margin: auto; width: min(94vw, 165vh); aspect-ratio: 1243 / 636; height: auto; max-width: none; max-height: 96vh; padding: 5% 9%; border: 0; background: url("/assets/post/paper.webp") center / 100% 100%; color: #33260f; font-family: "IM Fell English", serif; text-align: center; font-size: min(1.7vw, 3vh); }
+.post-letter[open] { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.7em; animation: post-unroll 0.6s ease-out; }
+.post-letter::backdrop { background: #000a; }
+.post-letter h1 { margin: 0; font-size: 2.4em; font-style: italic; font-weight: 400; line-height: 1.1; }
+.post-letter h2, .post-letter p { margin: 0; font-size: 1em; line-height: 1.45; }
+.post-letter nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3em 1.4em; }
+.post-letter a { text-decoration: underline; }
+.post-letter button { background: none; border: 1px solid currentColor; border-radius: 6px; padding: 0.15em 1.2em; font: inherit; cursor: pointer; }
+@keyframes post-unroll { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+@media (max-width: 700px) { .post-letter { aspect-ratio: auto; font-size: 14px; padding: 2.5rem 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .post-wing, .post-letter[open] { animation: none; } }

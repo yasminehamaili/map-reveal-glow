@@ -23,6 +23,7 @@ const MARKERS = [
     glow: { left: "74.45%", top: "30.17%", width: "12.19%", height: "8.77%" },
     label: { left: "80.51%", top: "33%" },
     lines: ["The Owler", "Post Office"],
+    to: "/owl-post" as const,
   },
 ] as const;
 
